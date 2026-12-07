@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class FeedbackSubmission extends Model
 {
@@ -18,4 +19,8 @@ class FeedbackSubmission extends Model
         'comments',
         'privacy_content',
     ];
+
+    public function ratings(): HasMany{
+        return $this->hasMany(SatisfactionRating::class, 'feedback_submissions_id');
+    }
 }
