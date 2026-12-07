@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('service_type_id')->constrained('service_types')->restrictOnDelete();
             $table->text('other_details')->nullable();
 
-            $table->unique(['feedback_submission_id', 'service_type_id']);
+            $table->unique(['feedback_submissions_id', 'service_type_id']);
             $table->index('service_type_id');
             $table->timestamps();
         });
